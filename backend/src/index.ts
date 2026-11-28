@@ -8,7 +8,7 @@ app.use(express.json());
 
 // Un marcador válido es un número entero no negativo
 function esMarcadorValido(valor: number) {
-  return Number.isInteger(valor) && Number(valor) >= 0;
+  return Number.isInteger(valor) && valor >= 0;
 }
 
 // GET /api/equipos -> Listar equipos

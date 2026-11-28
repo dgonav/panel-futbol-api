@@ -19,7 +19,7 @@ function App() {
         setEquipos(await obtenerEquipos())
         setPartidos(await obtenerPartidos())
       } catch {
-        setErrorServidor('No se pudo conectar con el servidor. Verifica que el backend esté encendido.')
+        setErrorServidor('No se pudo conectar con el servidor.')
       }
       setCargando(false)
     }
