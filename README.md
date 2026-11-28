@@ -45,8 +45,6 @@ Si el backend está apagado, la página muestra el mensaje "No se pudo conectar 
 | POST | /api/partidos | Registrar partido |
 | DELETE | /api/partidos/{id} | Eliminar partido |
 
-En `backend/pruebas.http` hay una petición de ejemplo para cada endpoint (extensión REST Client de VS Code o Postman).
-
 ## Estructura
 
 ```
