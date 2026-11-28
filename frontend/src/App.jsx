@@ -14,16 +14,20 @@ function App() {
 
   // Al abrir la página se piden los equipos y los partidos a la API
   useEffect(() => {
-    Promise.all([obtenerEquipos(), obtenerPartidos()])
-      .then(([listaEquipos, listaPartidos]) => {
-        setEquipos(listaEquipos)
-        setPartidos(listaPartidos)
-      })
-      .catch(() => setErrorServidor('No se pudo conectar con el servidor. Verifica que el backend esté encendido.'))
-      .finally(() => setCargando(false))
+    async function cargarDatos() {
+      try {
+        setEquipos(await obtenerEquipos())
+        setPartidos(await obtenerPartidos())
+      } catch {
+        setErrorServidor('No se pudo conectar con el servidor. Verifica que el backend esté encendido.')
+      }
+      setCargando(false)
+    }
+    cargarDatos()
   }, [])
 
   // Envía el partido a la API y lo agrega con el id que devuelve el servidor
+  // (lista es el valor más reciente del estado)
   const agregarPartido = async (partido) => {
     const nuevo = await crearPartido(partido)
     setPartidos((lista) => [...lista, nuevo])

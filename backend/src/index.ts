@@ -7,7 +7,7 @@ app.use(cors()); // permite que el frontend (otro puerto) use la API
 app.use(express.json());
 
 // Un marcador válido es un número entero no negativo
-function esMarcadorValido(valor: unknown) {
+function esMarcadorValido(valor: number) {
   return Number.isInteger(valor) && Number(valor) >= 0;
 }
 
