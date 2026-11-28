@@ -41,7 +41,7 @@ Si el backend está apagado, la página muestra el mensaje "No se pudo conectar 
 | Método | Endpoint | Funcionalidad |
 |---|---|---|
 | GET | /api/equipos | Listar equipos |
-| GET | /api/partidos | Listar partidos (`?equipoId=1` para filtrar por equipo) |
+| GET | /api/partidos | Listar partidos |
 | POST | /api/partidos | Registrar partido |
 | DELETE | /api/partidos/{id} | Eliminar partido |
 

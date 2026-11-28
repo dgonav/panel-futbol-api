@@ -16,13 +16,9 @@ app.get("/api/equipos", (_req, res) => {
   res.json(equipos);
 });
 
-// GET /api/partidos -> Listar partidos (opcional: ?equipoId=1)
-app.get("/api/partidos", (req, res) => {
-  const equipoId = Number(req.query.equipoId);
-  const lista = equipoId
-    ? partidos.filter((p) => p.localId === equipoId || p.visitanteId === equipoId)
-    : partidos;
-  res.json(lista);
+// GET /api/partidos -> Listar partidos
+app.get("/api/partidos", (_req, res) => {
+  res.json(partidos);
 });
 
 // POST /api/partidos -> Registrar partido

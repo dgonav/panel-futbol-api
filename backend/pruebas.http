@@ -8,9 +8,6 @@ GET {{api}}/equipos
 ### Listar partidos
 GET {{api}}/partidos
 
-### Listar partidos de un equipo
-GET {{api}}/partidos?equipoId=1
-
 ### Registrar partido
 POST {{api}}/partidos
 Content-Type: application/json
